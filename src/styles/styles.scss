@@ -87,6 +87,45 @@ tr.ripple-fix {
   width: 0.8rem;
 }
 
+/* VoidTorrent: VEIL's dark glass design language. */
+.v-theme--dark-redesigned,
+.v-theme--dark-legacy,
+.v-theme--dark-oled {
+  .v-application__wrap {
+    background:
+      radial-gradient(circle at 78% 8%, rgba(var(--v-theme-primary), 0.12), transparent 32rem),
+      radial-gradient(circle at 20% 92%, rgba(var(--v-theme-secondary), 0.08), transparent 28rem),
+      rgb(var(--v-theme-background));
+  }
+
+  .v-app-bar,
+  .v-navigation-drawer {
+    background-color: rgb(12 12 15 / 82%) !important;
+    border-color: rgb(255 255 255 / 8%) !important;
+    backdrop-filter: blur(18px) saturate(125%);
+  }
+
+  .v-card {
+    border: 1px solid rgb(255 255 255 / 8%);
+    box-shadow: 0 12px 36px rgb(0 0 0 / 20%);
+  }
+
+  .v-card:not([class*='bg-']) {
+    background-color: rgb(24 24 27 / 76%);
+    backdrop-filter: blur(16px) saturate(120%);
+  }
+
+  .v-dialog .v-card,
+  .v-menu .v-list {
+    background-color: rgb(24 24 27 / 94%) !important;
+    backdrop-filter: blur(18px) saturate(125%);
+  }
+
+  .v-field {
+    background-color: rgb(255 255 255 / 4%);
+  }
+}
+
 /* Grid layout */
 .d-grid {
   display: grid;

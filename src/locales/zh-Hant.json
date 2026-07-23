@@ -1044,7 +1044,7 @@
       "tagsAndCategories": "標籤和分類",
       "vuetorrent": {
         "general": "一般",
-        "title": "VueTorrent",
+        "title": "VoidTorrent",
         "torrent_card": {
           "grid": "網格檢視",
           "list": "清單檢視",
@@ -1100,7 +1100,7 @@
         "useBinarySize": "以二進位制取代容量單位 (kB -> KiB)",
         "useBitSpeed": "以位元取代速率單位 (kB/s -> kbps)",
         "useEmojiState": "在種子狀態前加上表情符號",
-        "vueTorrentTitle": "VueTorrent 標題"
+        "vueTorrentTitle": "VoidTorrent 標題"
       },
       "sidebar": {
         "CurrentSpeed": "顯示當前速率",

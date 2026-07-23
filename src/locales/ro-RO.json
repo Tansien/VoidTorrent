@@ -1148,7 +1148,7 @@
       "vuetorrent": {
         "general": "General",
         "sidebar": "Bară laterală",
-        "title": "VueTorrent",
+        "title": "VoidTorrent",
         "torrent_card": {
           "grid": "Vizualizare grilă",
           "list": "Vizualizare listă",
@@ -1182,7 +1182,7 @@
         "enableHashColors": "Activează culorile chip generate",
         "enableRatioColors": "Activează culorile pentru ratio",
         "expandContent": "Extinde conținutul în mod implicit în vizualizarea Conținut",
-        "exportTooltip": "Exportă setările specifice VueTorrent",
+        "exportTooltip": "Exportă setările specifice VoidTorrent",
         "fetchExternalIpInfo": "Preia informații despre IP-ul extern",
         "fileContentInterval": "Interval actualizare conținut fișier torrent",
         "filterType": "Tip de includere a filtrelor",
@@ -1322,7 +1322,7 @@
       "success": "Copiat în clipboard!"
     },
     "export": {
-      "no_settings": "Nu s-au găsit setări VueTorrent de exportat."
+      "no_settings": "Nu s-au găsit setări VoidTorrent de exportat."
     },
     "magnet_handler": {
       "not_supported": "Contextul actual nu este sigur. Nu se poate înregistra handlerul.",

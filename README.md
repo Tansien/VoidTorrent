@@ -1,10 +1,10 @@
-# VueTorrent
+# VoidTorrent
 
-The sleekest looking WebUI for qBittorrent made with Vue.js!
+VEIL's dark, glassy WebUI for qBittorrent, forked from [VueTorrent](https://github.com/VueTorrent/VueTorrent).
 
 [![Discord](https://img.shields.io/discord/1170618192956243998?logo=discord)](https://discord.gg/KDQP7fR467)
 
-![VueTorrent](https://cdn.jsdelivr.net/gh/VueTorrent/VueTorrent@master/VueTorrent-logo.png)
+![VoidTorrent](public/icon.svg)
 
 ![Vue](https://img.shields.io/badge/Vue-%5E3.4.26-brightgreen) ![Vuetify](https://img.shields.io/badge/Vuetify-%5E3.6.4-brightgreen)
 ![qBittorrent](https://img.shields.io/badge/qBittorrent-4.4%2B-brightgreen)
@@ -98,16 +98,16 @@ Checkout the [wiki](https://github.com/VueTorrent/VueTorrent/wiki/Installation)!
   - mobile friendly! (can be installed as a PWA)
   - Configureable Dashboard: choose which torrent properties are shown for both busy and completed torrents
 - Optimized for the latest version of qBittorrent
-- Additional backend for improved experience, [see the repo for more info](https://github.com/VueTorrent/vuetorrent-backend)
-  - This is a work in progress, and is not required to use VueTorrent
+- Additional backend for improved experience, [see the upstream repo for more info](https://github.com/VueTorrent/vuetorrent-backend)
+  - This is a work in progress, and is not required to use VoidTorrent
   - Stores server-side settings
 - Supports [qBittorrent Enhanced Edition](https://github.com/c0re100/qBittorrent-Enhanced-Edition) preferences
 
 ## Important Information
 
-VueTorrent is a **WebUI** (think of it as a "visual skin") that uses qBittorrent's WebAPI, enabling full compatibility with automation solutions like the *arr stack.
+VoidTorrent is a **WebUI** (think of it as a "visual skin") that uses qBittorrent's WebAPI, enabling full compatibility with automation solutions like the *arr stack.
 
-Everything that is compatible with the classic qBittorrent WebUI will work regardless of the WebUI you chose to use, whether its VueTorrent or another one.
+Everything that is compatible with the classic qBittorrent WebUI will work regardless of the WebUI you choose to use, whether it is VoidTorrent or another one.
 
 ## Contributing
 

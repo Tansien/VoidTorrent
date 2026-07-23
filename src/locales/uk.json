@@ -1141,7 +1141,7 @@
       "vuetorrent": {
         "general": "Загальні",
         "sidebar": "Бічна панель",
-        "title": "VueTorrent",
+        "title": "VoidTorrent",
         "torrent_card": {
           "grid": "Вигляд сіткою",
           "list": "Вигляд списком",

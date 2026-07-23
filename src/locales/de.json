@@ -1148,7 +1148,7 @@
       "vuetorrent": {
         "general": "Allgemein",
         "sidebar": "Seitenleiste",
-        "title": "VueTorrent",
+        "title": "VoidTorrent",
         "torrent_card": {
           "grid": "Gitteransicht",
           "list": "Listenansicht",
@@ -1182,7 +1182,7 @@
         "enableHashColors": "Generierte Chipfarben aktivieren",
         "enableRatioColors": "Verhältnisfarben aktivieren",
         "expandContent": "Inhalt in der Inhaltsansicht standardmäßig erweitern",
-        "exportTooltip": "Exportiert VueTorrent-spezifische Einstellungen",
+        "exportTooltip": "Exportiert VoidTorrent-spezifische Einstellungen",
         "fetchExternalIpInfo": "Externe IP-Informationen abrufen",
         "fileContentInterval": "Aktualisierungsintervall für Torrent-Dateiinhalte",
         "filterType": "Filter-Einschlussart",
@@ -1322,7 +1322,7 @@
       "success": "In die Zwischenablage kopiert!"
     },
     "export": {
-      "no_settings": "Keine VueTorrent-Einstellungen zum Exportieren gefunden."
+      "no_settings": "Keine VoidTorrent-Einstellungen zum Exportieren gefunden."
     },
     "magnet_handler": {
       "not_supported": "Aktueller Kontext ist nicht sicher. Registrierung des Handlers nicht möglich.",

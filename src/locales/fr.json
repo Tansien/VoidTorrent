@@ -917,7 +917,7 @@
       "tagsAndCategories": "Étiquettes & Catégories",
       "vuetorrent": {
         "general": "Général",
-        "title": "VueTorrent",
+        "title": "VoidTorrent",
         "torrent_card": {
           "grid": "Affichage Grille",
           "list": "Affichage Liste",

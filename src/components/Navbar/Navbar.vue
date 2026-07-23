@@ -8,6 +8,7 @@ import { useNavbarStore } from '@/stores'
 
 const router = useRouter()
 const { isDrawerOpen } = storeToRefs(useNavbarStore())
+const iconUrl = `${import.meta.env.BASE_URL}icon.svg`
 
 function toggleDrawer() {
   isDrawerOpen.value = !isDrawerOpen.value
@@ -22,8 +23,9 @@ function goHome() {
   <v-app-bar class="ios-padding">
     <v-app-bar-nav-icon @click="toggleDrawer" />
     <div class="title-wrapper cursor-pointer" @click="goHome">
-      <span v-if="$vuetify.display.smAndUp" class="text-accent">Vue</span>
-      <span v-if="$vuetify.display.smAndUp">Torrent</span>
+      <img :src="iconUrl" alt="" />
+      <span v-if="$vuetify.display.smAndUp">Void</span>
+      <span v-if="$vuetify.display.smAndUp" class="text-accent">Torrent</span>
     </div>
 
     <ActiveFilters />
@@ -42,5 +44,11 @@ function goHome() {
   padding: 0.4em;
   align-items: center;
   font-size: larger;
+
+  img {
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-right: 0.4rem;
+  }
 }
 </style>

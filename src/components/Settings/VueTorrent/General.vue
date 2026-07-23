@@ -7,8 +7,6 @@ import { useI18nUtils } from '@/composables'
 import { defaultDateFormat, defaultDurationFormat, FilterType, TitleOptions, TorrentDetailTab } from '@/constants/vuetorrent'
 import { downloadFile, openLink } from '@/helpers'
 import { LOCALES } from '@/locales'
-import { backend } from '@/services/backend'
-import { Github } from '@/services/Github'
 import { useAppStore, useDialogStore, useHistoryStore, useTorrentStore, useVueTorrentStore } from '@/stores'
 import { DarkLegacy, DarkOled, DarkRedesigned, LightLegacy, LightRedesigned } from '@/themes'
 
@@ -18,8 +16,6 @@ const dialogStore = useDialogStore()
 const historyStore = useHistoryStore()
 const { filterType } = storeToRefs(useTorrentStore())
 const vueTorrentStore = useVueTorrentStore()
-
-const github = new Github()
 
 const torrentDetailTabs = readonly([
   { title: t('settings.vuetorrent.general.lastOpenedTab'), value: TorrentDetailTab.LAST_OPENED },
@@ -57,7 +53,6 @@ const darkVariants = readonly([
 
 const paginationSizes = ref([{ title: t('settings.vuetorrent.general.paginationSize.infinite_scroll'), value: -1 }, 5, 15, 30, 50, 100, 250, 500])
 
-const VERSION_PATTERN = /^v?(?<version>[0-9.]+)(-(?<commits>\d+)-g(?<sha>[0-9a-f]+))?$/
 const vueTorrentVersion = computed(() => {
   if (import.meta.env.PROD) {
     return import.meta.env.VITE_PACKAGE_VERSION
@@ -67,14 +62,6 @@ const vueTorrentVersion = computed(() => {
 
   return null
 })
-const isStableVersion = computed(() => {
-  const matches = vueTorrentVersion.value.match(VERSION_PATTERN)
-  if (!matches) return false
-
-  const groups = matches.groups
-  return !groups.commits && !groups.sha
-})
-
 const paginationSize = computed({
   get: () => {
     if (vueTorrentStore.paginationSize === -1) return t('settings.vuetorrent.general.paginationSize.infinite_scroll')
@@ -114,7 +101,7 @@ function downloadSettings() {
 
   const currentVersion = vueTorrentVersion.value
   const currentTimestamp = new Date().toISOString()
-  downloadFile(`VueTorrent_${currentVersion}_${currentTimestamp}.json`, blob)
+  downloadFile(`VoidTorrent_${currentVersion}_${currentTimestamp}.json`, blob)
 }
 
 function importSettings() {
@@ -130,31 +117,6 @@ function registerMagnetHandler() {
   const templateUrl = location.href.replace('/settings', '/magnet/%s')
   navigator.registerProtocolHandler('magnet', templateUrl)
   toast.success(t('toast.magnet_handler.registered'))
-}
-
-async function checkNewVersion() {
-  if (vueTorrentVersion.value === 'DEV') return
-
-  if (backend.isUp) {
-    await backend
-      .update()
-      .then(data => {
-        toast.success(data.message, { autoClose: 3000 })
-        if (data.was_updated) {
-          setTimeout(() => location.reload(), 1500)
-        }
-      })
-      .catch(err => toast.error(`${err.status} ${err.message}`, { autoClose: 5000 }))
-    return
-  }
-
-  const latest = await github.getVersion()
-  if (`v${vueTorrentVersion.value}` === latest) {
-    toast.success(t('toast.version.latest'))
-    return
-  }
-
-  toast.info(t('toast.version.new'))
 }
 
 function openDateFormatHelp() {
@@ -299,13 +261,11 @@ function openDurationFormatHelp() {
 
     <v-list-item>
       <v-row>
-        <v-col cols="6" class="d-flex align-center justify-center">
+        <v-col cols="12" class="d-flex align-center justify-center">
           <h3>
             {{ t('settings.vuetorrent.general.currentVersion') }}
             <span v-if="!vueTorrentVersion">undefined</span>
-            <a v-else-if="vueTorrentVersion === 'DEV'" target="_blank" href="https://github.com/VueTorrent/VueTorrent">{{ vueTorrentVersion }}</a>
-            <a v-else-if="isStableVersion" target="_blank" href="https://github.com/VueTorrent/VueTorrent/releases/latest">{{ vueTorrentVersion }}</a>
-            <a v-else target="_blank" href="https://github.com/VueTorrent/VueTorrent/releases/tag/latest_nightly">{{ vueTorrentVersion }}</a>
+            <a v-else target="_blank" href="https://github.com/Tansien/VoidTorrent">{{ vueTorrentVersion }}</a>
           </h3>
         </v-col>
 
@@ -324,11 +284,6 @@ function openDurationFormatHelp() {
             {{ t('settings.vuetorrent.general.qbittorrentVersion') }}
             <a target="_blank" :href="`https://github.com/qbittorrent/qBittorrent/releases/tag/release-${appStore.version}`">{{ appStore.version }}</a>
           </h3>
-        </v-col>
-        <v-col cols="12" sm="6" class="d-flex align-center justify-center">
-          <v-btn color="primary" @click="checkNewVersion">
-            {{ t('settings.vuetorrent.general.check_new') }}
-          </v-btn>
         </v-col>
       </v-row>
     </v-list-item>

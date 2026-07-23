@@ -897,7 +897,7 @@
       "tagsAndCategories": "タグ/カテゴリー",
       "vuetorrent": {
         "general": "一般",
-        "title": "VueTorrent",
+        "title": "VoidTorrent",
         "torrent_card": {
           "grid": "グリッドビュー",
           "list": "リストビュー",

@@ -16,16 +16,16 @@ import {
   TorrentDetailTab,
   TorrentProperty,
 } from '@/constants/vuetorrent'
-import { DarkLegacy, LightLegacy } from '@/themes'
+import { DarkRedesigned, LightLegacy } from '@/themes'
 
 export const useVueTorrentStore = defineStore(
   'vuetorrent',
   () => {
     const language = ref('en')
     const theme = reactive({
-      mode: ThemeMode.SYSTEM,
+      mode: ThemeMode.DARK,
       light: LightLegacy.id,
-      dark: DarkLegacy.id,
+      dark: DarkRedesigned.id,
     })
     const showSpeedInTitle = ref(false)
     /** @deprecated */
@@ -306,9 +306,9 @@ export const useVueTorrentStore = defineStore(
       logoutUrl,
       $reset: () => {
         language.value = 'en'
-        theme.mode = ThemeMode.SYSTEM
+        theme.mode = ThemeMode.DARK
         theme.light = LightLegacy.id
-        theme.dark = DarkLegacy.id
+        theme.dark = DarkRedesigned.id
         showSpeedInTitle.value = false
         deleteWithFiles.value = false
         uiTitleType.value = TitleOptions.DEFAULT

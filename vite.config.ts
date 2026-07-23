@@ -62,7 +62,7 @@ export default defineConfig(({ mode }) => {
         manifest: {
           background_color: '#000',
           categories: ['utilities'],
-          description: 'The sleekest looking WEBUI for qBittorrent made with Vuejs!',
+          description: 'The VEIL WebUI for qBittorrent.',
           file_handlers: [
             {
               action: '.',
@@ -98,7 +98,7 @@ export default defineConfig(({ mode }) => {
           launch_handler: {
             client_mode: 'focus-existing',
           },
-          name: 'VueTorrent',
+          name: 'VoidTorrent',
           protocol_handlers: [
             {
               protocol: 'magnet',
@@ -106,51 +106,7 @@ export default defineConfig(({ mode }) => {
             },
           ],
           scope: './',
-          screenshots: [
-            {
-              src: 'https://cdn.jsdelivr.net/gh/VueTorrent/VueTorrent@master/docs/screenshots/screenshot-desktop.webp',
-              sizes: '1788x909',
-              type: 'image/webp',
-              form_factor: 'wide',
-              label: 'Screenshot Desktop (Light Mode)',
-            },
-            {
-              src: 'https://cdn.jsdelivr.net/gh/VueTorrent/VueTorrent@master/docs/screenshots/screenshot-desktop-dark-mode.webp',
-              sizes: '1788x909',
-              type: 'image/webp',
-              form_factor: 'wide',
-              label: 'Screenshot Desktop (Dark Mode)',
-            },
-            {
-              src: 'https://cdn.jsdelivr.net/gh/VueTorrent/VueTorrent@master/docs/screenshots/screenshot-mobile.webp',
-              sizes: '425x885',
-              type: 'image/webp',
-              form_factor: 'narrow',
-              label: 'Screenshot Mobile Dashboard (Light Mode)',
-            },
-            {
-              src: 'https://cdn.jsdelivr.net/gh/VueTorrent/VueTorrent@master/docs/screenshots/screenshot-mobile-navbar.webp',
-              sizes: '425x885',
-              type: 'image/webp',
-              form_factor: 'narrow',
-              label: 'Screenshot Mobile Navbar (Light Mode)',
-            },
-            {
-              src: 'https://cdn.jsdelivr.net/gh/VueTorrent/VueTorrent@master/docs/screenshots/screenshot-mobile-dark-mode.webp',
-              sizes: '425x885',
-              type: 'image/webp',
-              form_factor: 'narrow',
-              label: 'Screenshot Mobile Dashboard (Dark Mode)',
-            },
-            {
-              src: 'https://cdn.jsdelivr.net/gh/VueTorrent/VueTorrent@master/docs/screenshots/screenshot-mobile-navbar-dark-mode.webp',
-              sizes: '425x885',
-              type: 'image/webp',
-              form_factor: 'narrow',
-              label: 'Screenshot Mobile Navbar (Dark Mode)',
-            },
-          ],
-          short_name: 'VueTorrent',
+          short_name: 'VoidTorrent',
           shortcuts: [
             {
               name: 'Dashboard',

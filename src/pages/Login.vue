@@ -13,6 +13,7 @@ const router = useRouter()
 const route = useRoute()
 
 const appStore = useAppStore()
+const iconUrl = `${import.meta.env.BASE_URL}icon.svg`
 
 const loginForm = reactive<LoginPayload>({
   username: '',
@@ -55,7 +56,11 @@ watchEffect(() => {
 
 <template>
   <v-container class="fill-height d-flex align-center justify-center">
-    <v-card class="mx-auto" rounded="lg" min-width="250">
+    <v-card class="login-card mx-auto" rounded="xl" min-width="280">
+      <div class="brand">
+        <img :src="iconUrl" alt="" />
+        <span>Void<span class="text-accent">Torrent</span></span>
+      </div>
       <v-card-title>{{ t('login.title') }}</v-card-title>
       <v-card-subtitle>{{ t('login.subtitle') }}</v-card-subtitle>
       <v-card-text>
@@ -87,3 +92,27 @@ watchEffect(() => {
     </v-card>
   </v-container>
 </template>
+
+<style scoped lang="scss">
+.login-card {
+  width: min(26rem, calc(100vw - 2rem));
+  padding: 1.25rem;
+  background-color: rgb(24 24 27 / 84%);
+  backdrop-filter: blur(22px) saturate(125%);
+}
+
+.brand {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  padding: 0.5rem 1rem 1rem;
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+
+  img {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+}
+</style>

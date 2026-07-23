@@ -1142,7 +1142,7 @@
       "vuetorrent": {
         "general": "常规设置",
         "sidebar": "侧边栏",
-        "title": "VueTorrent",
+        "title": "VoidTorrent",
         "torrent_card": {
           "grid": "网格视图",
           "list": "列表视图",
@@ -1199,7 +1199,7 @@
         "useBinarySize": "以二进制单位表示数据大小 (kB -> KiB)",
         "useBitSpeed": "以比特表示速度值 (kB/s -> kbps)",
         "useEmojiState": "在种子状态前添加表情符号",
-        "vueTorrentTitle": "VueTorrent 标题"
+        "vueTorrentTitle": "VoidTorrent 标题"
       },
       "sidebar": {
         "CurrentSpeed": "显示当前速度",

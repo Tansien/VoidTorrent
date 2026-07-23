@@ -1108,7 +1108,7 @@
       "tagsAndCategories": "Теги и категории",
       "vuetorrent": {
         "general": "Общее",
-        "title": "VueTorrent",
+        "title": "VoidTorrent",
         "torrent_card": {
           "grid": "Отображение сеткой",
           "list": "Отображение списком",

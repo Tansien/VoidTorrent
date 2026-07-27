@@ -1,32 +1,26 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
-import { useRouter } from 'vue-router'
 import ActiveFilters from './TopWidgets/ActiveFilters.vue'
 import TopContainer from './TopWidgets/TopContainer.vue'
 import TorrentSearchbar from '@/components/TorrentSearchbar.vue'
 import { useNavbarStore } from '@/stores'
 
-const router = useRouter()
 const { isDrawerOpen } = storeToRefs(useNavbarStore())
 const iconUrl = `${import.meta.env.BASE_URL}icon.svg`
 
 function toggleDrawer() {
   isDrawerOpen.value = !isDrawerOpen.value
 }
-
-function goHome() {
-  void router.push({ name: 'dashboard' })
-}
 </script>
 
 <template>
   <v-app-bar class="ios-padding">
     <v-app-bar-nav-icon @click="toggleDrawer" />
-    <div class="title-wrapper cursor-pointer" @click="goHome">
+    <router-link :to="{ name: 'dashboard' }" class="title-wrapper cursor-pointer" aria-label="VoidTorrent home">
       <img :src="iconUrl" alt="" />
       <span v-if="$vuetify.display.smAndUp">Void</span>
       <span v-if="$vuetify.display.smAndUp" class="text-accent">Torrent</span>
-    </div>
+    </router-link>
 
     <ActiveFilters />
 
@@ -43,7 +37,15 @@ function goHome() {
   width: min-content;
   padding: 0.4em;
   align-items: center;
+  color: inherit;
+  font: inherit;
   font-size: larger;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
 
   img {
     width: 1.75rem;

@@ -48,7 +48,7 @@ export default defineConfig(({ mode }) => {
         },
         includeAssets: ['robots.txt', 'icon.svg', 'apple-touch-icon-180x180.png', 'favicon.ico'],
         manifest: {
-          background_color: '#000',
+          background_color: '#09090B',
           categories: ['utilities'],
           description: 'The VEIL WebUI for qBittorrent.',
           file_handlers: [
@@ -175,7 +175,7 @@ export default defineConfig(({ mode }) => {
             },
           ],
           start_url: './#/',
-          theme_color: '#64CEAA',
+          theme_color: '#09090B',
         },
         registerType: 'autoUpdate',
         useCredentials: true,

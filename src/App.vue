@@ -42,7 +42,7 @@ const preferencesStore = usePreferenceStore()
 const { routerDomKey } = storeToRefs(useGlobalStore())
 const vuetorrentStore = useVueTorrentStore()
 migrateVeilTheme(vuetorrentStore)
-const { language, uiTitleCustom, uiTitleType, useBitSpeed } = storeToRefs(vuetorrentStore)
+const { language, shouldReduceMotion, uiTitleCustom, uiTitleType, useBitSpeed } = storeToRefs(vuetorrentStore)
 
 const vuetorrentBackendSync = useBackendSync(vuetorrentStore, 'vuetorrent_webuiSettings', {
   blacklist: ['uiTitleCustom'],
@@ -111,7 +111,10 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   document.removeEventListener('contextmenu', blockContextMenu)
+  document.documentElement.classList.remove('reduce-motion')
 })
+
+watch(shouldReduceMotion, value => document.documentElement.classList.toggle('reduce-motion', value), { immediate: true })
 
 watch(
   () => appStore.isAuthenticated,

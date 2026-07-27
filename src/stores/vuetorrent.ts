@@ -77,7 +77,9 @@ export const useVueTorrentStore = defineStore(
     const useEmojiState = ref(true)
     const fetchExternalIpInfo = ref(false)
     const reduceMotion = ref(false)
-    const keepDefaultTransitions = computed(() => !reduceMotion.value)
+    const mediaQueryPreferReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
+    const shouldReduceMotion = computed(() => reduceMotion.value || mediaQueryPreferReducedMotion.value)
+    const keepDefaultTransitions = computed(() => !shouldReduceMotion.value)
     const defaultTorrentDetailTab = ref(TorrentDetailTab.LAST_OPENED)
     const tableColumnWidths = ref<Record<string, Record<string, number>>>({})
     const logoutUrl = ref('')
@@ -329,6 +331,7 @@ export const useVueTorrentStore = defineStore(
       toggleTableProperty,
       expandContent,
       reduceMotion,
+      shouldReduceMotion,
       keepDefaultTransitions,
       defaultTorrentDetailTab,
       logoutUrl,

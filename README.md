@@ -56,7 +56,12 @@ A live demo **with mocked data** is available here: <https://vuetorrent.github.i
 
 ## Installation
 
-Checkout the [wiki](https://github.com/VueTorrent/VueTorrent/wiki/Installation)!
+Run `./deploy.sh` from a clean checkout. It builds VoidTorrent from that exact
+commit, embeds the revision in the image and served `revision.txt`, enables the
+alternative WebUI at `/vuetorrent`, and verifies the running container.
+
+The checked-in qBittorrent and Node base images are pinned by digest. Update
+those digests deliberately when upgrading either runtime.
 
 ## Development
 

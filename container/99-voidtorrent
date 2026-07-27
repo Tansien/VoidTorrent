@@ -1,0 +1,45 @@
+#!/bin/sh
+set -eu
+
+config=${QBITTORRENT_CONFIG:-/config/qBittorrent/qBittorrent.conf}
+test -f "$config"
+
+temporary=$(mktemp "${config}.XXXXXX")
+trap 'rm -f "$temporary"' EXIT
+cp -p "$config" "$temporary"
+
+awk '
+  function write_settings() {
+    print "WebUI\\AlternativeUIEnabled=true"
+    print "WebUI\\RootFolder=/vuetorrent"
+  }
+
+  $0 == "[Preferences]" {
+    in_preferences = 1
+    found_preferences = 1
+    print
+    next
+  }
+
+  in_preferences && /^\[/ {
+    write_settings()
+    in_preferences = 0
+  }
+
+  in_preferences && ($0 ~ /^WebUI\\AlternativeUIEnabled=/ || $0 ~ /^WebUI\\RootFolder=/) {
+    next
+  }
+
+  { print }
+
+  END {
+    if (!found_preferences) {
+      print "[Preferences]"
+      write_settings()
+    } else if (in_preferences) {
+      write_settings()
+    }
+  }
+' "$config" > "$temporary"
+
+mv "$temporary" "$config"

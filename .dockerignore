@@ -1,0 +1,9 @@
+.git
+.env*
+.npmrc
+*.local
+node_modules
+vuetorrent
+vuetorrent-demo
+coverage
+docker

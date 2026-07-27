@@ -1,15 +1,18 @@
 services:
   qbit:
-    image: linuxserver/qbittorrent:latest
-    container_name: qbit
+    build:
+      context: .
+      args:
+        VOIDTORRENT_REVISION: ${VOIDTORRENT_REVISION:-development}
+    image: voidtorrent-qbittorrent:${VOIDTORRENT_REVISION:-development}
+    container_name: voidtorrent-qbit
     restart: unless-stopped
     environment:
       - PUID=1000
       - PGID=1000
-      - UMASK_SET=022
-      - TZ=Europe/London
+      - UMASK=022
+      - TZ=Europe/Stockholm
       - WEBUI_PORT=8080
-      - DOCKER_MODS=ghcr.io/vuetorrent/vuetorrent-lsio-mod:latest
     volumes:
       - ./docker/config:/config
       - ./docker/downloads:/downloads
@@ -17,3 +20,11 @@ services:
       - '8080:8080'
       - '6881:6881'
       - '6881:6881/udp'
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - test "$$(curl --fail --silent http://127.0.0.1:8080/revision.txt)" = "${VOIDTORRENT_REVISION:-development}"
+      interval: 2s
+      timeout: 2s
+      retries: 30
+      start_period: 5s

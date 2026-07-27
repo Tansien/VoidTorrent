@@ -101,7 +101,7 @@ export default defineConfig(({ mode }) => {
               url: './#/',
               icons: [
                 {
-                  src: 'https://cdn.jsdelivr.net/gh/VueTorrent/VueTorrent@master/docs/icons/mdi-view-dashboard-192.png',
+                  src: 'shortcuts/mdi-view-dashboard-192.png',
                   type: 'image/png',
                   sizes: '192x192',
                 },
@@ -112,7 +112,7 @@ export default defineConfig(({ mode }) => {
               url: './#/settings',
               icons: [
                 {
-                  src: 'https://cdn.jsdelivr.net/gh/VueTorrent/VueTorrent@master/docs/icons/mdi-cog-192.png',
+                  src: 'shortcuts/mdi-cog-192.png',
                   type: 'image/png',
                   sizes: '192x192',
                 },
@@ -123,7 +123,7 @@ export default defineConfig(({ mode }) => {
               url: './#/rss',
               icons: [
                 {
-                  src: 'https://cdn.jsdelivr.net/gh/VueTorrent/VueTorrent@master/docs/icons/mdi-rss-192.png',
+                  src: 'shortcuts/mdi-rss-192.png',
                   type: 'image/png',
                   sizes: '192x192',
                 },
@@ -134,7 +134,7 @@ export default defineConfig(({ mode }) => {
               url: './#/search',
               icons: [
                 {
-                  src: 'https://cdn.jsdelivr.net/gh/VueTorrent/VueTorrent@master/docs/icons/mdi-search-web-192.png',
+                  src: 'shortcuts/mdi-search-web-192.png',
                   type: 'image/png',
                   sizes: '192x192',
                 },
@@ -145,7 +145,7 @@ export default defineConfig(({ mode }) => {
               url: './#/logs',
               icons: [
                 {
-                  src: 'https://cdn.jsdelivr.net/gh/VueTorrent/VueTorrent@master/docs/icons/mdi-file-document-multiple-192.png',
+                  src: 'shortcuts/mdi-file-document-multiple-192.png',
                   type: 'image/png',
                   sizes: '192x192',
                 },
@@ -156,7 +156,7 @@ export default defineConfig(({ mode }) => {
               url: './#/torrentCreator',
               icons: [
                 {
-                  src: 'https://cdn.jsdelivr.net/gh/VueTorrent/VueTorrent@master/docs/icons/mdi-file-plus-192.png',
+                  src: 'shortcuts/mdi-file-plus-192.png',
                   type: 'image/png',
                   sizes: '192x192',
                 },
@@ -167,7 +167,7 @@ export default defineConfig(({ mode }) => {
               url: './#/cookies',
               icons: [
                 {
-                  src: 'https://cdn.jsdelivr.net/gh/VueTorrent/VueTorrent@master/docs/icons/mdi-cookie-192.png',
+                  src: 'shortcuts/mdi-cookie-192.png',
                   type: 'image/png',
                   sizes: '192x192',
                 },

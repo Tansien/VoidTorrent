@@ -18,6 +18,32 @@ import {
 } from '@/constants/vuetorrent'
 import { DarkRedesigned, LightLegacy } from '@/themes'
 
+const VEIL_THEME_VERSION = 1
+
+type ThemeSettings = {
+  veilThemeVersion: number
+  theme: {
+    mode: ThemeMode
+    light: string
+    dark: string
+  }
+}
+
+export function migrateVeilTheme(settings: ThemeSettings, sourceVersion = settings.veilThemeVersion) {
+  if (sourceVersion >= VEIL_THEME_VERSION) return false
+
+  settings.theme.mode = ThemeMode.DARK
+  settings.theme.light = LightLegacy.id
+  settings.theme.dark = DarkRedesigned.id
+  settings.veilThemeVersion = VEIL_THEME_VERSION
+  return true
+}
+
+export async function migrateVeilThemeFromBackend(settings: ThemeSettings, backendSettings: Partial<ThemeSettings> | undefined, saveState: () => Promise<boolean>) {
+  if (!backendSettings || !migrateVeilTheme(settings, backendSettings.veilThemeVersion ?? 0)) return
+  if (!(await saveState())) await saveState()
+}
+
 export const useVueTorrentStore = defineStore(
   'vuetorrent',
   () => {
@@ -27,6 +53,7 @@ export const useVueTorrentStore = defineStore(
       light: LightLegacy.id,
       dark: DarkRedesigned.id,
     })
+    const veilThemeVersion = ref(0)
     const showSpeedInTitle = ref(false)
     /** @deprecated */
     const deleteWithFiles = ref(false)
@@ -250,6 +277,7 @@ export const useVueTorrentStore = defineStore(
 
     return {
       theme,
+      veilThemeVersion,
       dateFormat,
       durationFormat,
       deleteWithFiles,
@@ -309,6 +337,7 @@ export const useVueTorrentStore = defineStore(
         theme.mode = ThemeMode.DARK
         theme.light = LightLegacy.id
         theme.dark = DarkRedesigned.id
+        veilThemeVersion.value = VEIL_THEME_VERSION
         showSpeedInTitle.value = false
         deleteWithFiles.value = false
         uiTitleType.value = TitleOptions.DEFAULT

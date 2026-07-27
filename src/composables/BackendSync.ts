@@ -20,7 +20,8 @@ export function useBackendSync(store: Store, key: string, config: { blacklist?: 
   async function loadState() {
     const data = await backend.get(key)
     if (!data) {
-      return saveState()
+      await saveState()
+      return
     }
 
     const newState = JSON.parse(data) as Record<string, any>
@@ -32,6 +33,7 @@ export function useBackendSync(store: Store, key: string, config: { blacklist?: 
     })
     store.$patch(temp)
     _lastState.value = JSON.parse(JSON.stringify(temp))
+    return temp
   }
 
   async function saveState() {
@@ -47,7 +49,9 @@ export function useBackendSync(store: Store, key: string, config: { blacklist?: 
       if (success) {
         _lastState.value = JSON.parse(JSON.stringify(state))
       }
+      return success
     }
+    return true
   }
 
   function registerWatcher() {

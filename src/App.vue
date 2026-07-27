@@ -12,6 +12,8 @@ import { TitleOptions } from './constants/vuetorrent'
 import { formatPercent, formatSpeed } from './helpers'
 import { backend } from './services/backend'
 import {
+  migrateVeilTheme,
+  migrateVeilThemeFromBackend,
   useAddTorrentStore,
   useAppStore,
   useDashboardStore,
@@ -39,8 +41,12 @@ const { torrents } = storeToRefs(torrentStore)
 const preferencesStore = usePreferenceStore()
 const { routerDomKey } = storeToRefs(useGlobalStore())
 const vuetorrentStore = useVueTorrentStore()
+migrateVeilTheme(vuetorrentStore)
 const { language, uiTitleCustom, uiTitleType, useBitSpeed } = storeToRefs(vuetorrentStore)
 
+const vuetorrentBackendSync = useBackendSync(vuetorrentStore, 'vuetorrent_webuiSettings', {
+  blacklist: ['uiTitleCustom'],
+})
 const backendSyncObjects = [
   useBackendSync(dashboardStore, 'vuetorrent_dashboard', {
     whitelist: ['displayMode'],
@@ -49,9 +55,6 @@ const backendSyncObjects = [
     whitelist: ['sortCriterias'],
   }),
   useBackendSync(sidebarStore, 'vuetorrent_sidebarSettings'),
-  useBackendSync(vuetorrentStore, 'vuetorrent_webuiSettings', {
-    blacklist: ['uiTitleCustom'],
-  }),
 ]
 
 async function checkAuthentication() {
@@ -120,12 +123,17 @@ watch(
 
       void backend.ping().then(async ok => {
         if (ok) {
-          await Promise.allSettled(backendSyncObjects.map(obj => obj.loadState()))
+          const [backendSettings] = await Promise.allSettled([vuetorrentBackendSync.loadState(), ...backendSyncObjects.map(obj => obj.loadState())])
+          if (backendSettings.status === 'fulfilled') {
+            await migrateVeilThemeFromBackend(vuetorrentStore, backendSettings.value, vuetorrentBackendSync.saveState)
+          }
+          vuetorrentBackendSync.registerWatcher()
           backendSyncObjects.forEach(obj => obj.registerWatcher())
         }
       })
     } else {
       maindataStore.stopMaindataSync()
+      vuetorrentBackendSync.cancelWatcher()
       backendSyncObjects.forEach(obj => obj.cancelWatcher())
     }
   },

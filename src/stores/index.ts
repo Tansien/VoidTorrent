@@ -20,7 +20,7 @@ import { useTorrentCreatorStore } from './torrentCreator'
 import { useTorrentDetailStore } from './torrentDetail'
 import { useTorrentStore } from './torrents'
 import { useTrackerStore } from './trackers'
-import { useVueTorrentStore } from './vuetorrent'
+import { migrateVeilTheme, migrateVeilThemeFromBackend, useVueTorrentStore } from './vuetorrent'
 
 export {
   useAddTorrentStore,
@@ -46,4 +46,6 @@ export {
   useTrackerStore,
   useVueTorrentStore,
   useSidebarStore,
+  migrateVeilTheme,
+  migrateVeilThemeFromBackend,
 }
